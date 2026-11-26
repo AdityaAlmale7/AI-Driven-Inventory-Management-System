@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+  .inventory-page .card {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    /* Prevent global .card rule from forcing fixed width/layout */
+    text-align: center;
+  }
+
+  .inventory-page .inventory-table {
+    width: 100%;
+  }
+</style>
+
+<div class="container-fluid mt-4 inventory-page">
+<div class="card shadow-sm border-0">
+
+    <h2>Inventory</h2>
+
+    {% if inventory %}
+    <table class="inventory-table">
+        <thead>
+            <tr>
+                {% for key in inventory.0.keys %}
+                <th>{{ key|title }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in inventory %}
+            <tr class="{{ item.status|lower|cut:' ' }}">
+                {% for value in item.values %}
+                <td>{{ value }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No inventory data found.</p>
+    {% endif %}
+
+</div>
+</div>
+{% endblock %}

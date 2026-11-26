@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+  .upload-page .card {
+    width: 100%;
+    max-width: none;
+    text-align: left;
+  }
+</style>
+
+<div class="container-fluid mt-4 upload-page">
+
+    <h2 class="fw-bold mb-4">📤 Upload Inventory & Sales Data</h2>
+
+    {% if message %}
+        <div class="alert alert-success">
+            {{ message }}
+        </div>
+    {% endif %}
+
+    <div class="row g-4">
+
+        <!-- Inventory Upload -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">📦 Inventory Upload</h5>
+                    <p class="text-muted small">
+                        Upload your inventory CSV containing product stock details.
+                    </p>
+
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <input type="file" name="inventory_file" class="form-control mb-3" required>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Upload Inventory
+                        </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sales Upload -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">📈 Sales Upload</h5>
+                    <p class="text-muted small">
+                        Upload sales CSV to enable demand prediction and analytics.
+                    </p>
+
+                        <input type="file" name="sales_file" class="form-control mb-3">
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Upload Sales
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

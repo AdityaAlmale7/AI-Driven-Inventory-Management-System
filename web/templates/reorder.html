@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+  .reorder-page .card {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: left;
+  }
+</style>
+
+<div class="container-fluid mt-4 reorder-page">
+<div class="card shadow-sm border-0 p-4">
+    <h2 class="mb-3">🤖 Smart Reorder Recommendations</h2>
+
+    {% if no_data %}
+        <div class="alert alert-warning">
+            No prediction data available. Please upload inventory first.
+        </div>
+    {% endif %}
+
+    {% if predictions %}
+        <table class="inventory-table table table-hover align-middle">
+            <thead style="background:#2563eb; color:white;">
+                <tr>
+                    <th>Product</th>
+                    <th>Predicted Demand</th>
+                    <th>Recommended Reorder</th>
+                    <th>Status</th>
+                    <th>Insight</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in predictions %}
+                <tr>
+                    <td class="fw-semibold">{{ p.product }}</td>
+                    <td>{{ p.predicted }}</td>
+
+                    <td>
+                        {% if p.reorder > 0 %}
+                            <span class="badge bg-danger px-3 py-2">
+                                {{ p.reorder }}
+                            </span>
+                        {% else %}
+                            <span class="badge bg-success px-3 py-2">
+                                0
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if p.status == "LOW STOCK" %}
+                            <span class="badge bg-danger">
+                                LOW STOCK
+                            </span>
+                        {% else %}
+                            <span class="badge bg-success">
+                                OK
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if p.status == "LOW STOCK" %}
+                            📈 Demand increasing — reorder suggested
+                        {% else %}
+                            ✅ Stock sufficient
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</div>
+</div>
+{% endblock %}

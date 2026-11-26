@@ -1,0 +1,286 @@
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f6f8;
+}
+
+.navbar {
+    background: #2c3e50;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-title {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    margin-top: 60px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    width: 420px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+button {
+    background: #3498db;
+    border: none;
+    padding: 10px 25px;
+    color: white;
+    font-size: 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2980b9;
+}
+
+.success {
+    margin-top: 15px;
+    color: green;
+    font-weight: bold;
+}
+/* ---------- HOME PAGE ---------- */
+
+.home {
+    width: 100%;
+}
+
+.hero {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #555;
+    max-width: 700px;
+    margin: 0 auto 30px auto;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn-primary,
+.btn-secondary {
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background: #3498db;
+    color: white;
+}
+
+.btn-secondary {
+    background: #ecf0f1;
+    color: #2c3e50;
+}
+
+.btn-primary:hover {
+    background: #2980b9;
+}
+
+.btn-secondary:hover {
+    background: #d0d7de;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin: 60px auto;
+    max-width: 1000px;
+}
+
+.feature-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.feature-card h3 {
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.feature-card p {
+    color: #555;
+}
+/* ---------- INVENTORY TABLE ---------- */
+
+.inventory-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.inventory-table th,
+.inventory-table td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+.inventory-table th {
+    background: #f1f3f5;
+}
+
+.lowstock {
+    background-color: #fff3cd;
+}
+
+.expiringsoon {
+    background-color: #f8d7da;
+}
+.hero {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+.hero-subtitle {
+    max-width: 700px;
+    margin: 1rem auto 2rem;
+    font-size: 1.1rem;
+    color: #555;
+}
+
+.features {
+    margin-top: 3rem;
+}
+
+.feature-card h3 {
+    margin-bottom: 0.5rem;
+}
+.hero {
+    background: white;
+    color: #1f2937;
+    border-radius: 20px;
+    padding: 4rem 2rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.hero h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+
+.hero-subtitle {
+    color: #4b5563;
+}
+
+.btn-primary {
+    background: #22c55e;
+    color: white;
+    padding: 0.8rem 1.6rem;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 2px solid #2563eb;
+    color: #2563eb;
+    padding: 0.8rem 1.6rem;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.btn-secondary:hover {
+    background: #2563eb;
+    color: white;
+}
+
+.feature-card {
+    background: white;
+    border-radius: 18px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+body {
+    background: #f8fafc;
+}
+h1, h2, h3 {
+    letter-spacing: -0.5px;
+}
+
+
+.alert-btn {
+    background: #ff4d4d;
+    color: white !important;
+    font-weight: bold;
+    border-radius: 6px;
+    padding: 10px;
+    margin-top: 10px;
+    display: block;
+    text-align: center;
+}
+
+.alert-btn:hover {
+    background: #e60000;
+}
+
+
+.sidebar-profile {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    font-weight: bold;
+    border-bottom: 1px solid #ddd;
+}
+
+.alert-bell {
+    font-size: 18px;
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 50%;
+    transition: 0.2s;
+}
+
+.alert-bell:hover {
+    background: #ff4d4d;
+    color: white;
+}

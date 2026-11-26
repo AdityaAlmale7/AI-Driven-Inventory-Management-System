@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+  .sales-page .card {
+    width: 100%;
+    max-width: none;
+    text-align: left;
+  }
+</style>
+
+<div class="container-fluid mt-4 sales-page">
+    <h2 class="fw-bold mb-4">📊 Sales Analytics</h2>
+
+    {% if no_data %}
+        <div class="alert alert-warning">
+            No sales data available. Please upload a sales CSV.
+        </div>
+    {% else %}
+
+    <!-- Summary Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 p-3 h-100">
+                <h6 class="text-muted">Total Units Sold</h6>
+                <h3 class="fw-bold">{{ total_units }}</h3>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 p-3 h-100">
+                <h6 class="text-muted">Products Sold</h6>
+                <h3 class="fw-bold">{{ product_count }}</h3>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 p-3 h-100">
+                <h6 class="text-muted">Best Seller</h6>
+                <h3 class="fw-bold">{{ best_product }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Grid -->
+    <div class="row g-3">
+
+        <!-- Sales Trend -->
+        <div class="col-lg-6">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <h5 class="fw-bold mb-3">📈 Sales Trend</h5>
+                <canvas id="trendChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Top Products -->
+        <div class="col-lg-6">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <h5 class="fw-bold mb-3">🏆 Top Products</h5>
+                <canvas id="topChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    {% endif %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const trendDates = {{ trend_dates|safe }};
+const trendValues = {{ trend_values|safe }};
+const topNames = {{ top_names|safe }};
+const topValues = {{ top_values|safe }};
+
+new Chart(document.getElementById('trendChart'), {
+    type: 'line',
+    data: {
+        labels: trendDates,
+        datasets: [{
+            label: 'Units Sold',
+            data: trendValues,
+            borderWidth: 2,
+            fill: false
+        }]
+    }
+});
+
+new Chart(document.getElementById('topChart'), {
+    type: 'bar',
+    data: {
+        labels: topNames,
+        datasets: [{
+            label: 'Units Sold',
+            data: topValues,
+            borderWidth: 1
+        }]
+    }
+});
+</script>
+{% endblock %}

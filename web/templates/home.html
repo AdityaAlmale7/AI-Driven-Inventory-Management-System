@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="home">
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <h1>AI Inventory Management System</h1>
+        <p class="hero-subtitle">
+            A smart inventory management system to monitor stock,
+            analyze sales trends, and make intelligent reorder decisions —
+            all in one place.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/upload/" class="btn-primary">Upload Inventory</a>
+            <a href="/dashboard/" class="btn-secondary">View Dashboard</a>
+        </div>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="features">
+        <div class="feature-card">
+            <h3>📦 Inventory Tracking</h3>
+            <p>
+                Track stock levels, expiry dates, and receive low-stock
+                alerts in real time.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>📊 Sales Analytics</h3>
+            <p>
+                Visualize daily, monthly, and seasonal sales trends
+                to support data-driven decisions.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🤖 Smart Reorder Engine</h3>
+            <p>
+                Get intelligent reorder recommendations based on
+                demand patterns and historical sales data.
+            </p>
+        </div>
+    </div>
+
+{% endblock %}
